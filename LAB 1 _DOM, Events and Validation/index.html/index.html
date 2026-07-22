@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 9 Lab - Talking to the Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f9;
+            color: #333;
+            transition: all 0.3s;
+        }
+        .dark-mode {
+            background-color: #1a1a2e;
+            color: #eee;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .dark-mode .card {
+            background: #16213e;
+        }
+        .card:hover { transform: translateY(-5px); }
+        button {
+            padding: 10px 20px;
+            margin: 8px 5px;
+            border: none;
+            border-radius: 8px;
+            background: #4e54c8;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #3b41a8; }
+        #darkModeBtn { background: #2c3e50; }
+        .success { color: #27ae60; font-weight: bold; }
+        .error { color: #e74c3c; font-weight: bold; }
+        ul { list-style: none; padding: 0; }
+        li {
+            padding: 12px;
+            background: #f8f9fa;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 5px solid #4e54c8;
+        }
+        .dark-mode li { background: #2c3e50; }
+        form { display: flex; flex-direction: column; gap: 12px; }
+        input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .message { margin-top: 10px; min-height: 1.5em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Week 9 Lab - Talking to the Page</h1>
+            <p>DOM Manipulation • Events • Validation</p>
+        </header>
+
+        <div class="grid">
+            <!-- 01 Grab & Change -->
+            <div class="card">
+                <h2>01. Grab & Change</h2>
+                <h3 id="mainHeading">Welcome to the Lab!</h3>
+                <p id="demoParagraph">This paragraph will change color and text when the page loads.</p>
+                <button onclick="resetHeading()">Reset Heading</button>
+            </div>
+
+            <!-- 02 Click Counter -->
+            <div class="card">
+                <h2>02. Click Counter</h2>
+                <p>Clicks: <span id="clickCount">0</span></p>
+                <button id="counterBtn">Click Me!</button>
+            </div>
+
+            <!-- 03 Toggle Theme -->
+            <div class="card">
+                <h2>03. Toggle a Theme</h2>
+                <button id="darkModeBtn"> Dark Mode</button>
+                <p>Click to switch between light and dark theme.</p>
+            </div>
+
+            <!-- 04 Build List + Add Course -->
+            <div class="card">
+                <h2>04. Build a List from Data</h2>
+                <ul id="courseList"></ul>
+                <input type="text" id="newCourseInput" placeholder="New course name">
+                <button id="addCourseBtn">Add Course</button>
+            </div>
+
+            <!-- 05 Live Search -->
+            <div class="card">
+                <h2>05. Live Search Filter</h2>
+                <input type="text" id="searchInput" placeholder="Type to filter courses..." style="width:100%;">
+                <ul id="filteredList"></ul>
+            </div>
+
+            <!-- 06 Form Validation -->
+            <div class="card">
+                <h2>06. Validate a Form</h2>
+                <form id="signupForm">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <div id="formMessage" class="message"></div>
+            </div>
+        </div>
+
+        <footer style="text-align:center; margin-top:40px; color:#666;">
+            <p>Week 9 Lab • All tasks working</p>
+        </footer>
+    </div>
+
+    <script>
+    
+
+        // Task 01
+        function initTask01() {
+            document.getElementById('mainHeading').textContent = 'DOM Manipulation Complete!';
+            const p = document.getElementById('demoParagraph');
+            p.textContent = 'The paragraph text and color have been updated via JavaScript!';
+            p.style.color = '#e74c3c';
+            p.style.fontWeight = 'bold';
+        }
+
+        window.resetHeading = function() {
+            document.getElementById('mainHeading').textContent = 'Welcome to the Lab!';
+            const p = document.getElementById('demoParagraph');
+            p.textContent = 'This paragraph will change color and text when the page loads.';
+            p.style.color = '';
+            p.style.fontWeight = '';
+        };
+
+        // Task 02
+        let count = 0;
+        function initTask02() {
+            const btn = document.getElementById('counterBtn');
+            const span = document.getElementById('clickCount');
+            btn.addEventListener('click', () => {
+                count++;
+                span.textContent = count;
+                btn.style.transform = 'scale(1.1)';
+                setTimeout(() => btn.style.transform = 'scale(1)', 150);
+            });
+        }
+
+        // Task 03 - Dark Mode
+        function initTask03() {
+            const btn = document.getElementById('darkModeBtn');
+            const body = document.body;
+
+            btn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                btn.textContent = body.classList.contains('dark-mode') ? 'Light Mode' : ' Dark Mode';
+            });
+        }
+
+        // Task 04 & 05 - Courses
+        let courses = [
+            "Web Development Fundamentals",
+            "Numerical Analysis",
+            "Theory of Automata",
+            "introduction to java",
+            "Database Design"
+        ];
+
+        function renderCourses(container, list) {
+            container.innerHTML = '';
+            list.forEach(course => {
+                const li = document.createElement('li');
+                li.textContent = course;
+                container.appendChild(li);
+            });
+        }
+
+        function initTask04() {
+            const listEl = document.getElementById('courseList');
+            const input = document.getElementById('newCourseInput');
+            const addBtn = document.getElementById('addCourseBtn');
+
+            renderCourses(listEl, courses);
+
+            addBtn.addEventListener('click', () => {
+                const value = input.value.trim();
+                if (value) {
+                    courses.push(value);
+                    renderCourses(listEl, courses);
+                    input.value = '';
+                    input.focus();
+                }
+            });
+
+            input.addEventListener('keypress', e => {
+                if (e.key === 'Enter') addBtn.click();
+            });
+        }
+
+        function initTask05() {
+            const searchInput = document.getElementById('searchInput');
+            const filteredList = document.getElementById('filteredList');
+
+            function filterCourses(query) {
+                const q = query.toLowerCase();
+                const filtered = courses.filter(c => c.toLowerCase().includes(q));
+                renderCourses(filteredList, filtered);
+            }
+
+            searchInput.addEventListener('input', () => filterCourses(searchInput.value));
+            renderCourses(filteredList, courses); // initial render
+        }
+
+        // Task 06 - Form Validation
+        function initTask06() {
+            const form = document.getElementById('signupForm');
+            const message = document.getElementById('formMessage');
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+
+                message.textContent = '';
+                message.className = 'message';
+
+                if (!name) {
+                    message.textContent = ' Name cannot be empty';
+                    message.classList.add('error');
+                    return;
+                }
+                if (!email.includes('@')) {
+                    message.textContent = ' Email must contain @';
+                    message.classList.add('error');
+                    return;
+                }
+
+                message.textContent = `Welcome, ${name}! Registration successful.`;
+                message.classList.add('success');
+                form.reset();
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initTask01();
+            initTask02();
+            initTask03();
+            initTask04();
+            initTask05();
+            initTask06();
+
+            console.log('%c All 6 lab tasks loaded successfully!', 'color:#27ae60;font-weight:bold');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 10 Lab - ShopHub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #333;
+        }
+        .dark { background: #1a1a2e; color: #eee; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+        .dark .card { background: #16213e; }
+        .card:hover { transform: translateY(-8px); }
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            min-width: 220px;
+            z-index: 100;
+        }
+        .dark .cart { background: #16213e; }
+        .loading { text-align: center; padding: 40px; font-size: 1.2em; }
+        .error { color: #e74c3c; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> ShopHub - Week 10 Lab</h1>
+            <p>Fetch • Classes • Modules • localStorage</p>
+        </header>
+
+        <div class="controls">
+            <button id="fetchUsersBtn">Fetch Users (Task 01-02)</button>
+            <button id="toggleDark">Dark Mode</button>
+            <button id="clearCart">Clear Cart</button>
+        </div>
+
+        <!-- Users Section -->
+        <h2> Users from API</h2>
+        <div id="loading" class="loading" style="display:none;">Loading users...</div>
+        <div id="error" class="error" style="display:none;"></div>
+        <div id="usersGrid" class="card-grid"></div>
+
+        <!-- Products Section -->
+        <h2 style="margin-top:40px;"> Products (Using Product Class)</h2>
+        <div id="productsGrid" class="card-grid"></div>
+
+        <div class="cart">
+            <h3>Cart (<span id="cartCount">0</span>)</h3>
+            <ul id="cartItems" style="padding:0; max-height:300px; overflow:auto;"></ul>
+            <hr>
+            <strong>Total: $<span id="cartTotal">0.00</span></strong>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
